@@ -1,0 +1,3129 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BLCC कौन बनेगा आज का विजेता</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            color: #333;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        header {
+            background: linear-gradient(to right, #4CAF50, #2E8B57);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+        }
+
+        .logo {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        nav {
+            background-color: #2E8B57;
+            padding: 10px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            transition: background-color 0.3s;
+        }
+
+        nav a:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .main-content {
+            display: flex;
+            min-height: 500px;
+        }
+
+        .auth-section {
+            flex: 1;
+            padding: 20px;
+            background: #f9f9f9;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .form-container {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-toggle {
+            display: flex;
+            margin-bottom: 20px;
+        }
+
+        .form-toggle button {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            background: #eee;
+            cursor: pointer;
+        }
+
+        .form-toggle button.active {
+            background: #4CAF50;
+            color: white;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+        }
+
+        form h3 {
+            margin-bottom: 15px;
+            text-align: center;
+            color: #4CAF50;
+        }
+
+        input, select, textarea {
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        button {
+            padding: 12px;
+            background: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background 0.3s;
+        }
+
+        button:hover {
+            background: #45a049;
+        }
+
+        .quiz-section {
+            flex: 2;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .winner-section {
+            text-align: center;
+            padding: 20px;
+            background: linear-gradient(to right, #FFD700, #FFA500);
+            border-radius: 10px;
+            margin-bottom: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .winner-section h2 {
+            margin-bottom: 15px;
+            color: #8B4513;
+        }
+
+        .winners-container {
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+            height: 250px;
+        }
+
+        .winners-slider {
+            display: flex;
+            transition: transform 0.5s ease;
+            width: 100%;
+            height: 100%;
+        }
+
+        .winner-slide {
+            min-width: 100%;
+            box-sizing: border-box;
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .winner-image {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid #fff;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            margin: 0 auto 15px;
+            display: block;
+        }
+
+        .winner-name {
+            font-weight: bold;
+            font-size: 18px;
+            margin-bottom: 5px;
+        }
+
+        .winner-score {
+            font-size: 16px;
+            color: #333;
+        }
+
+        .slider-controls {
+            margin-top: 15px;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .slider-controls button {
+            background: #8B4513;
+            padding: 5px 10px;
+        }
+
+        .quiz-container {
+            display: flex;
+            gap: 20px;
+            flex: 1;
+        }
+
+        .question-panel {
+            flex: 2;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .quiz-logo {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .quiz-logo img {
+            max-width: 150px;
+            max-height: 150px;
+        }
+
+        .score-panel {
+            flex: 1;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .options {
+            margin: 20px 0;
+        }
+
+        .option {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            background-color: #f9f9f9;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: left;
+            font-size: 16px;
+            color: #333;
+        }
+
+        .option:hover {
+            background-color: #e9e9e9;
+            color: #000;
+        }
+
+        .correct {
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        .incorrect {
+            background-color: #f44336;
+            color: white;
+        }
+
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+
+        .navigation button {
+            padding: 10px 20px;
+        }
+
+        #leaderboard {
+            margin-top: 10px;
+            list-style-type: none;
+        }
+
+        #leaderboard li {
+            padding: 10px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .admin-panel {
+            padding: 20px;
+        }
+
+        .admin-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .admin-action {
+            flex: 1;
+            min-width: 300px;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .user-list {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        .action-btn {
+            padding: 5px 10px;
+            margin-right: 5px;
+            font-size: 14px;
+        }
+
+        .delete-btn {
+            background-color: #f44336;
+        }
+
+        .block-btn {
+            background-color: #ff9800;
+        }
+
+        .unblock-btn {
+            background-color: #4CAF50;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: #2E8B57;
+            color: white;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .visible {
+            display: block;
+        }
+
+        .teacher-panel {
+            padding: 20px;
+        }
+
+        .teacher-welcome {
+            background: linear-gradient(to right, #4CAF50, #2E8B57);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .teacher-welcome h2 {
+            margin-bottom: 10px;
+        }
+
+        .teacher-welcome p {
+            font-size: 1.2rem;
+            margin: 0;
+        }
+
+        .quiz-form {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+        }
+
+        .question-input {
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            padding: 15px;
+            border-radius: 8px;
+        }
+
+        .option-input {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+            align-items: center;
+        }
+
+        .option-input input[type="radio"] {
+            margin-right: 5px;
+        }
+
+        .student-selection {
+            max-height: 200px;
+            overflow-y: auto;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 10px;
+            margin-bottom: 15px;
+        }
+
+        .student-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 5px;
+        }
+
+        .student-item input {
+            margin-right: 10px;
+        }
+
+        .bulk-actions {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 10% auto;
+            padding: 20px;
+            border-radius: 10px;
+            width: 80%;
+            max-width: 600px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close:hover {
+            color: black;
+        }
+
+        /* Student Dashboard Styles */
+        .student-dashboard {
+            padding: 20px;
+        }
+
+        .dashboard-welcome {
+            background: linear-gradient(to right, #4CAF50, #2E8B57);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .student-profile {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .student-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid white;
+        }
+
+        .stats-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .stat-card {
+            flex: 1;
+            min-width: 200px;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #4CAF50;
+            margin: 10px 0;
+        }
+
+        .quiz-history {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+        }
+
+        .history-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .history-item:last-child {
+            border-bottom: none;
+        }
+
+        .upcoming-quizzes {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .quiz-item {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .quiz-item:last-child {
+            border-bottom: none;
+        }
+
+        /* Quiz Approval Styles */
+        .pending-quiz {
+            background: #f9f9f9;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            border-left: 4px solid #ff9800;
+        }
+
+        .quiz-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        /* Student Quiz Styles */
+        .available-quiz {
+            background: #e8f5e9;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            border-left: 4px solid #4CAF50;
+        }
+        
+        .quiz-instructions {
+            background: #e7f3fe;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid #2196F3;
+        }
+        
+        .quiz-instructions h3 {
+            color: #0b5ed7;
+            margin-bottom: 10px;
+        }
+        
+        .quiz-instructions ul {
+            padding-left: 20px;
+        }
+        
+        .quiz-instructions li {
+            margin-bottom: 5px;
+        }
+
+        /* नया क्विज इंटरफेस स्टाइल */
+        .quiz-interface {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            min-height: 600px;
+        }
+
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #eee;
+        }
+
+        .quiz-logo-large {
+            text-align: center;
+        }
+
+        .quiz-logo-large img {
+            max-width: 200px;
+            max-height: 100px;
+        }
+
+        .quiz-timer {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #4CAF50;
+            background: #f0f8f0;
+            padding: 10px 20px;
+            border-radius: 30px;
+            border: 2px solid #4CAF50;
+        }
+
+        .quiz-content {
+            display: flex;
+            gap: 20px;
+            flex: 1;
+        }
+
+        .student-info-panel {
+            flex: 1;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            max-width: 300px;
+        }
+
+        .student-image {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid #4CAF50;
+            margin-bottom: 15px;
+        }
+
+        .student-details {
+            text-align: center;
+            width: 100%;
+        }
+
+        .student-details h3 {
+            color: #4CAF50;
+            margin-bottom: 10px;
+        }
+
+        .student-details p {
+            margin: 5px 0;
+            font-size: 16px;
+        }
+
+        .quiz-question-panel {
+            flex: 2;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .quiz-progress {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .question-number {
+            color: #4CAF50;
+        }
+
+        .quiz-score {
+            color: #2196F3;
+        }
+
+        .question-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .question-text {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .quiz-option {
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            background-color: #f9f9f9;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 16px;
+        }
+
+        .quiz-option:hover {
+            background-color: #e9e9e9;
+        }
+
+        .quiz-option.selected {
+            background-color: #e7f3fe;
+            border-color: #2196F3;
+        }
+
+        .quiz-option.correct {
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        .quiz-option.incorrect {
+            background-color: #f44336;
+            color: white;
+        }
+
+        .quiz-navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: auto;
+        }
+
+        .back-to-dashboard {
+            background-color: #6c757d;
+        }
+
+        .back-to-dashboard:hover {
+            background-color: #5a6268;
+        }
+
+        /* Teacher Dashboard Results Styles */
+        .teacher-results {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+        }
+
+        .results-filter {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+
+        .results-filter select, .results-filter input {
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+
+        .quiz-result-item {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            overflow: hidden;
+        }
+
+        .quiz-result-header {
+            background: #f5f5f5;
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .quiz-result-details {
+            padding: 15px;
+            background: #f9f9f9;
+            display: none;
+        }
+
+        .student-result {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .student-result:last-child {
+            border-bottom: none;
+        }
+
+        .result-stats {
+            display: flex;
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .stat-badge {
+            background: #e7f3fe;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 14px;
+        }
+
+        .correct-answer {
+            color: #4CAF50;
+            font-weight: bold;
+        }
+
+        .incorrect-answer {
+            color: #f44336;
+            font-weight: bold;
+        }
+
+        .marks-input {
+            width: 80px;
+            padding: 5px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+
+        /* नए स्टाइल - छात्र विवरण अपडेट */
+        .edit-btn {
+            background-color: #2196F3;
+        }
+
+        .student-details-form {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 10px;
+        }
+
+        .form-group {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        .logo-upload-section {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .student-dashboard-logo {
+            max-width: 100%;
+            max-height: 100px;
+            margin: 0 auto;
+            display: block;
+        }
+
+        /* नया स्टाइल - विस्तृत परिणाम मोडल */
+        .detailed-result-modal {
+            display: none;
+            position: fixed;
+            z-index: 1001;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            overflow: auto;
+        }
+
+        .detailed-result-content {
+            background-color: white;
+            margin: 5% auto;
+            padding: 20px;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 800px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            position: relative;
+        }
+
+        .detailed-result-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #eee;
+        }
+
+        .student-photo-large {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 20px;
+            border: 3px solid #4CAF50;
+        }
+
+        .student-info-large {
+            flex: 1;
+        }
+
+        .student-info-large h3 {
+            color: #4CAF50;
+            margin-bottom: 5px;
+        }
+
+        .student-info-large p {
+            margin: 3px 0;
+            font-size: 16px;
+        }
+
+        .quiz-info-large {
+            text-align: right;
+        }
+
+        .quiz-info-large h4 {
+            color: #2196F3;
+            margin-bottom: 5px;
+        }
+
+        .result-stats-large {
+            display: flex;
+            justify-content: space-around;
+            margin: 20px 0;
+            padding: 15px;
+            background: #f5f5f5;
+            border-radius: 8px;
+        }
+
+        .stat-item-large {
+            text-align: center;
+        }
+
+        .stat-value-large {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #4CAF50;
+        }
+
+        .stat-label-large {
+            font-size: 14px;
+            color: #666;
+        }
+
+        .question-results-container {
+            max-height: 400px;
+            overflow-y: auto;
+            margin-top: 20px;
+        }
+
+        .question-result-item {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            padding: 15px;
+        }
+
+        .question-result-item.correct {
+            border-left: 4px solid #4CAF50;
+            background-color: #f0f8f0;
+        }
+
+        .question-result-item.incorrect {
+            border-left: 4px solid #f44336;
+            background-color: #fef0f0;
+        }
+
+        .question-text {
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .answer-comparison {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 10px;
+        }
+
+        .student-answer, .correct-answer {
+            flex: 1;
+            padding: 5px;
+        }
+
+        .student-answer {
+            border-right: 1px solid #ddd;
+        }
+
+        .answer-label {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .answer-text.correct {
+            color: #4CAF50;
+        }
+
+        .answer-text.incorrect {
+            color: #f44336;
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                flex-direction: column;
+            }
+            
+            .quiz-container {
+                flex-direction: column;
+            }
+            
+            .admin-actions {
+                flex-direction: column;
+            }
+            
+            .stats-container {
+                flex-direction: column;
+            }
+            
+            nav {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .quiz-content {
+                flex-direction: column;
+            }
+            
+            .student-info-panel {
+                max-width: 100%;
+                margin-bottom: 20px;
+            }
+            
+            .results-filter {
+                flex-direction: column;
+            }
+            
+            .dashboard-welcome {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .student-profile {
+                flex-direction: column;
+                margin-top: 15px;
+            }
+            
+            .form-row {
+                flex-direction: column;
+            }
+            
+            .detailed-result-content {
+                width: 95%;
+                margin: 10% auto;
+                padding: 15px;
+            }
+            
+            .detailed-result-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .student-photo-large {
+                margin-right: 0;
+                margin-bottom: 15px;
+            }
+            
+            .quiz-info-large {
+                text-align: center;
+                margin-top: 10px;
+            }
+            
+            .result-stats-large {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .answer-comparison {
+                flex-direction: column;
+            }
+            
+            .student-answer {
+                border-right: none;
+                border-bottom: 1px solid #ddd;
+                padding-bottom: 10px;
+                margin-bottom: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-trophy"></i>
+            </div>
+            <h1>BLCC कौन बनेगा आज का विजेता</h1>
+            <p>रोमांचक क्विज प्रतियोगिता में आपका स्वागत है</p>
+        </header>
+        
+        <nav>
+            <a href="#" onclick="showSection('home')"><i class="fas fa-home"></i> होम</a>
+            <a href="#" onclick="showSection('quiz')"><i class="fas fa-question-circle"></i> क्विज</a>
+            <a href="#" id="student-dash-btn" class="hidden" onclick="showSection('student-dashboard')"><i class="fas fa-user-graduate"></i> छात्र डैशबोर्ड</a>
+            <a href="#" onclick="showSection('admin')"><i class="fas fa-user-cog"></i> एडमिन</a>
+            <a href="#" onclick="showSection('teacher')"><i class="fas fa-chalkboard-teacher"></i> शिक्षक</a>
+            <a href="#" id="logout-btn" class="hidden" onclick="logout()"><i class="fas fa-sign-out-alt"></i> लॉगआउट</a>
+        </nav>
+        
+        <!-- होम सेक्शन -->
+        <div id="home-section" class="visible">
+            <div class="winner-section">
+                <h2><i class="fas fa-crown"></i> पिछले विजेता</h2>
+                <div class="winners-container">
+                    <div class="winners-slider" id="winners-slider">
+                        <!-- Winner slides will be dynamically added here -->
+                    </div>
+                </div>
+                <div class="slider-controls">
+                    <button onclick="prevWinner()"><i class="fas fa-chevron-left"></i> पिछला</button>
+                    <button onclick="nextWinner()">अगला <i class="fas fa-chevron-right"></i></button>
+                </div>
+            </div>
+            
+            <div class="main-content">
+                <div class="auth-section">
+                    <div class="form-container">
+                        <div class="form-toggle">
+                            <button class="active" onclick="showForm('login')">लॉगिन</button>
+                            <button onclick="showForm('register')">रजिस्ट्रेशन</button>
+                        </div>
+                        
+                        <form id="login-form" onsubmit="login(event)">
+                            <h3>लॉगिन फॉर्म</h3>
+                            <input type="text" id="login-username" placeholder="उपयोगकर्ता नाम" required>
+                            <input type="password" id="login-password" placeholder="पासवर्ड" required>
+                            <select id="login-role">
+                                <option value="student">छात्र</option>
+                                <option value="teacher">शिक्षक</option>
+                                <option value="admin">एडमिन</option>
+                            </select>
+                            <button type="submit">लॉगिन</button>
+                        </form>
+                        
+                        <form id="register-form" class="hidden" onsubmit="register(event)">
+                            <h3>रजिस्ट्रेशन फॉर्म</h3>
+                            <input type="text" id="reg-name" placeholder="पूरा नाम" required>
+                            <input type="email" id="reg-email" placeholder="ईमेल" required>
+                            <input type="text" id="reg-username" placeholder="उपयोगकर्ता नाम" required>
+                            <input type="password" id="reg-password" placeholder="पासवर्ड" required>
+                            <select id="reg-role">
+                                <option value="student">छात्र</option>
+                                <option value="teacher">शिक्षक</option>
+                            </select>
+                            <button type="submit">रजिस्टर</button>
+                        </form>
+                    </div>
+                </div>
+                
+                <div class="quiz-section">
+                    <div class="quiz-container">
+                        <div class="question-panel">
+                            <div class="quiz-logo">
+                                <img src="https://via.placeholder.com/150x80?text=BLCC+Logo" alt="BLCC लोगो" id="quiz-logo">
+                            </div>
+                            <div class="quiz-instructions">
+                                <h3>क्विज निर्देश</h3>
+                                <ul>
+                                    <li>प्रत्येक प्रश्न के चार विकल्प हैं</li>
+                                    <li>सही उत्तर के लिए 10 अंक मिलेंगे</li>
+                                    <li>गलत उत्तर पर कोई नकारात्मक अंकन नहीं है</li>
+                                    <li>क्विज पूरा करने के बाद अपने स्कोर की जांच कर सकते हैं</li>
+                                </ul>
+                            </div>
+                            <h2>प्रश्न: <span id="question-number">1</span></h2>
+                            <p id="question-text">भारत की राजधानी क्या है?</p>
+                            
+                            <div class="options">
+                                <button class="option" onclick="checkAnswer(1)">मुंबई</button>
+                                <button class="option" onclick="checkAnswer(2)">दिल्ली</button>
+                                <button class="option" onclick="checkAnswer(3)">कोलकाता</button>
+                                <button class="option" onclick="checkAnswer(4)">चेन्नई</button>
+                            </div>
+                            
+                            <div class="navigation">
+                                <button id="prev-btn"><i class="fas fa-arrow-left"></i> पिछला</button>
+                                <button id="next-btn">अगला <i class="fas fa-arrow-right"></i></button>
+                                <button id="submit-btn">जमा करें</button>
+                            </div>
+                        </div>
+                        
+                        <div class="score-panel">
+                            <h2><i class="fas fa-chart-line"></i> स्कोरबोर्ड</h2>
+                            <div id="score-display">
+                                <p>आपका स्कोर: <span id="user-score">0</span></p>
+                            </div>
+                            
+                            <h3><i class="fas fa-trophy"></i> लीडरबोर्ड</h3>
+                            <ol id="leaderboard">
+                                <li><span>राहुल शर्मा</span> <span>95</span></li>
+                                <li><span>प्रिया पाटील</span> <span>90</span></li>
+                                <li><span>अमित कुमार</span> <span>85</span></li>
+                                <li><span>सोनम यादव</span> <span>80</span></li>
+                                <li><span>राजेश वर्मा</span> <span>75</span></li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- छात्र डैशबोर्ड सेक्शन -->
+        <div id="student-dashboard" class="hidden">
+            <div class="student-dashboard">
+                <div class="dashboard-welcome">
+                    <div>
+                        <h2><i class="fas fa-user-graduate"></i> छात्र डैशबोर्ड</h2>
+                        <p id="welcome-message">नमस्ते, आपका स्वागत है!</p>
+                    </div>
+                    <div class="student-profile">
+                        <img src="https://via.placeholder.com/80x80?text=Student" alt="छात्र फोटो" class="student-avatar" id="student-avatar">
+                        <div>
+                            <h3 id="student-display-name">छात्र का नाम</h3>
+                            <p id="student-display-class">कक्षा: 10वीं</p>
+                            <p id="student-display-school">स्कूल: BLCC स्कूल</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- छात्र डैशबोर्ड लोगो -->
+                <div class="logo-upload-section">
+                    <img src="https://via.placeholder.com/200x80?text=BLCC+Logo" alt="BLCC लोगो" class="student-dashboard-logo" id="student-dashboard-logo">
+                </div>
+                
+                <div class="stats-container">
+                    <div class="stat-card">
+                        <h3><i class="fas fa-trophy"></i> कुल स्कोर</h3>
+                        <div class="stat-value" id="total-score">0</div>
+                        <p>अब तक प्राप्त कुल अंक</p>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <h3><i class="fas fa-check-circle"></i> पूर्ण क्विज़</h3>
+                        <div class="stat-value" id="completed-quizzes">0</div>
+                        <p>पूरी की गई क्विज़ की संख्या</p>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <h3><i class="fas fa-chart-line"></i> औसत स्कोर</h3>
+                        <div class="stat-value" id="average-score">0</div>
+                        <p>प्रति क्विज औसत अंक</p>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <h3><i class="fas fa-medal"></i> रैंक</h3>
+                        <div class="stat-value" id="student-rank">-</div>
+                        <p>कक्षा में आपकी रैंक</p>
+                    </div>
+                </div>
+                
+                <div class="upcoming-quizzes">
+                    <h3><i class="fas fa-puzzle-piece"></i> उपलब्ध क्विज़</h3>
+                    <div id="available-quizzes-list">
+                        <!-- Available quizzes will be dynamically added here -->
+                    </div>
+                </div>
+                
+                <div class="quiz-history">
+                    <h3><i class="fas fa-history"></i> हाल की क्विज़</h3>
+                    <div id="quiz-history-list">
+                        <!-- Quiz history will be dynamically added here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- एडमिन सेक्शन -->
+        <div id="admin-section" class="hidden">
+            <div class="admin-panel">
+                <h2><i class="fas fa-user-cog"></i> एडमिन पैनल</h2>
+                
+                <div class="admin-actions">
+                    <div class="admin-action">
+                        <h3>विजेता इमेज अपलोड</h3>
+                        <input type="file" id="winner-image-upload" accept="image/*">
+                        <input type="text" id="winner-name" placeholder="विजेता का नाम">
+                        <input type="number" id="winner-score" placeholder="अंक">
+                        <button onclick="uploadWinner()">अपलोड करें</button>
+                    </div>
+                    
+                    <div class="admin-action">
+                        <h3>लोगो अपलोड</h3>
+                        <input type="file" id="logo-upload" accept="image/*">
+                        <button onclick="uploadLogo()">अपलोड करें</button>
+                    </div>
+                    
+                    <div class="admin-action">
+                        <h3>छात्र डैशबोर्ड लोगो अपलोड</h3>
+                        <input type="file" id="student-dashboard-logo-upload" accept="image/*">
+                        <button onclick="uploadStudentDashboardLogo()">अपलोड करें</button>
+                    </div>
+                    
+                    <div class="admin-action">
+                        <h3>क्विज अप्रूवल</h3>
+                        <div id="pending-quizzes">
+                            <p>कोई लंबित क्विज़ नहीं</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="user-list">
+                    <h3>उपयोगकर्ता सूची</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>नाम</th>
+                                <th>उपयोगकर्ता नाम</th>
+                                <th>ईमेल</th>
+                                <th>भूमिका</th>
+                                <th>स्थिति</th>
+                                <th>क्रिया</th>
+                            </tr>
+                        </thead>
+                        <tbody id="user-table-body">
+                            <!-- यहाँ उपयोगकर्ता डेटा जोड़ा जाएगा -->
+                        </tbody>
+                    </table>
+                </div>
+                
+                <!-- छात्र विवरण संपादन मोडल -->
+                <div id="student-details-modal" class="modal">
+                    <div class="modal-content">
+                        <span class="close" onclick="closeModal('student-details-modal')">&times;</span>
+                        <h3>छात्र विवरण संपादित करें</h3>
+                        <div class="student-details-form">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="edit-student-name">पूरा नाम</label>
+                                    <input type="text" id="edit-student-name" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="edit-student-username">उपयोगकर्ता नाम</label>
+                                    <input type="text" id="edit-student-username" required>
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="edit-student-email">ईमेल</label>
+                                    <input type="email" id="edit-student-email" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="edit-student-class">कक्षा</label>
+                                    <input type="text" id="edit-student-class" required>
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="edit-student-school">स्कूल</label>
+                                    <input type="text" id="edit-student-school" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="edit-student-id">छात्र आईडी</label>
+                                    <input type="text" id="edit-student-id" required>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="edit-student-photo">छात्र फोटो</label>
+                                <input type="file" id="edit-student-photo" accept="image/*">
+                            </div>
+                            
+                            <button onclick="saveStudentDetails()">विवरण सहेजें</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- शिक्षक सेक्शन -->
+        <div id="teacher-section" class="hidden">
+            <div class="teacher-panel">
+                <div class="teacher-welcome">
+                    <h2><i class="fas fa-chalkboard-teacher"></i> शिक्षक पैनल</h2>
+                    <p>नमस्ते, <span id="teacher-display-name">शिक्षक</span>!</p>
+                </div>
+                
+                <div class="quiz-form">
+                    <h3>नया क्विज बनाएं</h3>
+                    <input type="text" id="quiz-title" placeholder="क्विज का शीर्षक" required>
+                    <input type="number" id="quiz-marks" placeholder="प्रति प्रश्न अंक" value="10" min="1" required>
+                    
+                    <div class="bulk-actions">
+                        <button onclick="selectAllStudents()">सभी छात्रों को चुनें</button>
+                        <button onclick="deselectAllStudents()">सभी छात्रों को हटाएं</button>
+                    </div>
+                    
+                    <div class="student-selection" id="student-selection">
+                        <!-- छात्रों की सूची यहाँ जोड़ी जाएगी -->
+                    </div>
+                    
+                    <div id="quiz-questions">
+                        <div class="question-input">
+                            <textarea placeholder="प्रश्न लिखें" rows="3" class="quiz-question"></textarea>
+                            
+                            <h4>विकल्प:</h4>
+                            <div class="option-input">
+                                <input type="radio" name="correct-answer-0" value="1">
+                                <input type="text" placeholder="विकल्प 1" class="option-text">
+                            </div>
+                            <div class="option-input">
+                                <input type="radio" name="correct-answer-0" value="2">
+                                <input type="text" placeholder="विकल्प 2" class="option-text">
+                            </div>
+                            <div class="option-input">
+                                <input type="radio" name="correct-answer-0" value="3">
+                                <input type="text" placeholder="विकल्प 3" class="option-text">
+                            </div>
+                            <div class="option-input">
+                                <input type="radio" name="correct-answer-0" value="4">
+                                <input type="text" placeholder="विकल्प 4" class="option-text">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button onclick="addQuestion()">+ प्रश्न जोड़ें</button>
+                    <button onclick="createQuiz()">क्विज बनाएं</button>
+                </div>
+                
+                <!-- नया शिक्षक परिणाम अनुभाग -->
+                <div class="teacher-results">
+                    <h3><i class="fas fa-chart-bar"></i> छात्र परिणाम</h3>
+                    
+                    <div class="results-filter">
+                        <select id="quiz-select" onchange="filterResults()">
+                            <option value="">सभी क्विज़</option>
+                        </select>
+                        <select id="student-select" onchange="filterResults()">
+                            <option value="">सभी छात्र</option>
+                        </select>
+                        <input type="text" id="search-student" placeholder="छात्र खोजें" onkeyup="filterResults()">
+                    </div>
+                    
+                    <div id="quiz-results-container">
+                        <!-- क्विज परिणाम यहाँ जोड़े जाएंगे -->
+                    </div>
+                </div>
+                
+                <div class="user-list">
+                    <h3>आपके छात्र</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>नाम</th>
+                                <th>उपयोगकर्ता नाम</th>
+                                <th>ईमेल</th>
+                                <th>कुल अंक</th>
+                                <th>पूर्ण क्विज़</th>
+                                <th>औसत अंक</th>
+                                <th>स्थिति</th>
+                            </tr>
+                        </thead>
+                        <tbody id="teacher-students-table">
+                            <!-- यहाँ छात्र डेटा जोड़ा जाएगा -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        
+        <!-- नया क्विज इंटरफेस सेक्शन -->
+        <div id="quiz-interface-section" class="hidden">
+            <div class="quiz-interface">
+                <div class="quiz-header">
+                    <div class="quiz-logo-large">
+                        <img src="https://via.placeholder.com/200x100?text=BLCC+Logo" alt="BLCC लोगो" id="quiz-logo-large">
+                    </div>
+                    <div class="quiz-timer" id="quiz-timer">
+                        <i class="fas fa-clock"></i> समय: <span id="time-remaining">30:00</span>
+                    </div>
+                </div>
+                
+                <div class="quiz-content">
+                    <div class="student-info-panel">
+                        <img src="https://via.placeholder.com/150x150?text=Student+Photo" alt="छात्र की तस्वीर" class="student-image" id="student-image">
+                        <div class="student-details">
+                            <h3 id="student-name">छात्र का नाम</h3>
+                            <p><i class="fas fa-user-graduate"></i> कक्षा: <span id="student-class">10वीं</span></p>
+                            <p><i class="fas fa-school"></i> स्कूल: <span id="student-school">BLCC स्कूल</span></p>
+                            <p><i class="fas fa-id-card"></i> आईडी: <span id="student-id">STU12345</span></p>
+                        </div>
+                    </div>
+                    
+                    <div class="quiz-question-panel">
+                        <div class="quiz-progress">
+                            <div class="question-number">प्रश्न <span id="current-question-num">1</span> / <span id="total-questions">10</span></div>
+                            <div class="quiz-score">स्कोर: <span id="current-score">0</span></div>
+                        </div>
+                        
+                        <div class="question-container">
+                            <div class="question-text" id="quiz-question-text">
+                                यहाँ प्रश्न आएगा
+                            </div>
+                            
+                            <div class="quiz-options" id="quiz-options-container">
+                                <!-- विकल्प यहाँ जोड़े जाएंगे -->
+                            </div>
+                            
+                            <div class="quiz-navigation">
+                                <button class="back-to-dashboard" onclick="backToDashboard()"><i class="fas fa-arrow-left"></i> डैशबोर्ड पर वापस जाएं</button>
+                                <div>
+                                    <button id="prev-question-btn" onclick="prevQuizQuestion()"><i class="fas fa-arrow-left"></i> पिछला</button>
+                                    <button id="next-question-btn" onclick="nextQuizQuestion()">अगला <i class="fas fa-arrow-right"></i></button>
+                                    <button id="submit-quiz-btn" onclick="submitQuizInterface()">क्विज जमा करें</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>&copy; 2023 BLCC कौन बनेगा आज का विजेता | सभी अधिकार सुरक्षित</p>
+        </footer>
+    </div>
+
+    <!-- मोडल पॉपअप -->
+    <div id="success-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('success-modal')">&times;</span>
+            <h3>सफलता!</h3>
+            <p id="modal-message">क्विज सफलतापूर्वक बनाई गई और छात्रों को भेजी गई!</p>
+            <button onclick="closeModal('success-modal')">ठीक है</button>
+        </div>
+    </div>
+
+    <!-- नया विस्तृत परिणाम मोडल -->
+    <div id="detailed-result-modal" class="detailed-result-modal">
+        <div class="detailed-result-content">
+            <span class="close" onclick="closeDetailedResultModal()">&times;</span>
+            
+            <div class="detailed-result-header">
+                <img src="" alt="छात्र फोटो" class="student-photo-large" id="detailed-student-photo">
+                <div class="student-info-large">
+                    <h3 id="detailed-student-name">छात्र का नाम</h3>
+                    <p><i class="fas fa-user-graduate"></i> कक्षा: <span id="detailed-student-class">10वीं</span></p>
+                    <p><i class="fas fa-school"></i> स्कूल: <span id="detailed-student-school">BLCC स्कूल</span></p>
+                    <p><i class="fas fa-id-card"></i> आईडी: <span id="detailed-student-id">STU12345</span></p>
+                </div>
+                <div class="quiz-info-large">
+                    <h4 id="detailed-quiz-title">क्विज शीर्षक</h4>
+                    <p>दिनांक: <span id="detailed-quiz-date">01/01/2023</span></p>
+                </div>
+            </div>
+            
+            <div class="result-stats-large">
+                <div class="stat-item-large">
+                    <div class="stat-value-large" id="detailed-total-marks">0</div>
+                    <div class="stat-label-large">कुल अंक</div>
+                </div>
+                <div class="stat-item-large">
+                    <div class="stat-value-large" id="detailed-obtained-marks">0</div>
+                    <div class="stat-label-large">प्राप्त अंक</div>
+                </div>
+                <div class="stat-item-large">
+                    <div class="stat-value-large" id="detailed-percentage">0%</div>
+                    <div class="stat-label-large">प्रतिशत</div>
+                </div>
+                <div class="stat-item-large">
+                    <div class="stat-value-large" id="detailed-correct-answers">0</div>
+                    <div class="stat-label-large">सही उत्तर</div>
+                </div>
+            </div>
+            
+            <h4>प्रश्नवार विवरण:</h4>
+            <div class="question-results-container" id="detailed-questions-container">
+                <!-- प्रश्न विवरण यहाँ जोड़े जाएंगे -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // वैश्विक चर
+        let currentUser = null;
+        let currentQuestion = 0;
+        let score = 0;
+        let currentSlide = 0;
+        let winners = [];
+        let users = [];
+        let students = [];
+        let questionCount = 1;
+        let quizzes = [];
+        let pendingQuizzes = [];
+        let currentQuiz = null;
+        let quizTimer = null;
+        let timeRemaining = 1800; // 30 minutes in seconds
+        let quizResults = [];
+        let studentAnswers = [];
+        let currentEditingStudent = null;
+        
+        // DOM लोड होने पर
+        document.addEventListener('DOMContentLoaded', function() {
+            // उपयोगकर्ता तालिका भरें
+            loadUsers();
+            populateUserTable();
+            loadStudents();
+            populateStudentSelection();
+            populateTeacherStudentsTable();
+            
+            // विजेता डेटा लोड करें
+            loadWinners();
+            renderWinners();
+            
+            // क्विज डेटा लोड करें
+            loadQuizzes();
+            
+            // क्विज परिणाम लोड करें
+            loadQuizResults();
+            
+            // विजेता स्लाइडर सेट करें
+            updateWinnerSlider();
+            
+            // उपलब्ध क्विज़ लोड करें
+            loadAvailableQuizzes();
+            
+            // लंबित क्विज़ लोड करें
+            loadPendingQuizzes();
+            
+            // क्विज़ बटन इवेंट लिस्नर्स
+            document.getElementById('next-btn').addEventListener('click', nextQuestion);
+            document.getElementById('prev-btn').addEventListener('click', prevQuestion);
+            document.getElementById('submit-btn').addEventListener('click', submitQuiz);
+            
+            // शिक्षक परिणाम फिल्टर भरें
+            populateQuizFilter();
+            
+            // छात्र डैशबोर्ड लोगो लोड करें
+            loadStudentDashboardLogo();
+            
+            // प्रारंभिक प्रश्न लोड करें
+            loadQuestion();
+        });
+        
+        // विजेता डेटा लोड करें
+        function loadWinners() {
+            const storedWinners = localStorage.getItem('blcc_winners');
+            if (storedWinners) {
+                winners = JSON.parse(storedWinners);
+            } else {
+                winners = [
+                    {
+                        name: "राहुल शर्मा",
+                        score: 95,
+                        image: "https://via.placeholder.com/150x150?text=Winner1"
+                    },
+                    {
+                        name: "प्रिया पाटील",
+                        score: 90,
+                        image: "https://via.placeholder.com/150x150?text=Winner2"
+                    },
+                    {
+                        name: "अमित कुमार",
+                        score: 85,
+                        image: "https://via.placeholder.com/150x150?text=Winner3"
+                    }
+                ];
+                localStorage.setItem('blcc_winners', JSON.stringify(winners));
+            }
+        }
+        
+        // क्विज डेटा लोड करें
+        function loadQuizzes() {
+            const storedQuizzes = localStorage.getItem('blcc_quizzes');
+            if (storedQuizzes) {
+                quizzes = JSON.parse(storedQuizzes);
+            } else {
+                quizzes = [];
+                localStorage.setItem('blcc_quizzes', JSON.stringify(quizzes));
+            }
+        }
+        
+        // क्विज परिणाम लोड करें
+        function loadQuizResults() {
+            const storedResults = localStorage.getItem('blcc_quiz_results');
+            if (storedResults) {
+                quizResults = JSON.parse(storedResults);
+            } else {
+                quizResults = [];
+                localStorage.setItem('blcc_quiz_results', JSON.stringify(quizResults));
+            }
+        }
+        
+        // क्विज परिणाम सहेजें
+        function saveQuizResults() {
+            localStorage.setItem('blcc_quiz_results', JSON.stringify(quizResults));
+        }
+        
+        // छात्र डैशबोर्ड लोगो लोड करें
+        function loadStudentDashboardLogo() {
+            const storedLogo = localStorage.getItem('blcc_student_dashboard_logo');
+            if (storedLogo) {
+                document.getElementById('student-dashboard-logo').src = storedLogo;
+            }
+        }
+        
+        // विजेता डिस्प्ले रेंडर करें
+        function renderWinners() {
+            const winnersSlider = document.getElementById('winners-slider');
+            winnersSlider.innerHTML = '';
+            
+            if (winners.length === 0) {
+                winnersSlider.innerHTML = '<div class="winner-slide"><p>कोई विजेता नहीं है</p></div>';
+                return;
+            }
+            
+            winners.forEach(winner => {
+                const slide = document.createElement('div');
+                slide.className = 'winner-slide';
+                slide.innerHTML = `
+                    <img src="${winner.image}" alt="विजेता" class="winner-image">
+                    <div class="winner-name">${winner.name}</div>
+                    <div class="winner-score">${winner.score} अंक</div>
+                `;
+                winnersSlider.appendChild(slide);
+            });
+        }
+        
+        // उपयोगकर्ताओं को लोड करें
+        function loadUsers() {
+            const storedUsers = localStorage.getItem('blcc_users');
+            if (storedUsers) {
+                users = JSON.parse(storedUsers);
+            } else {
+                users = [
+                    { 
+                        name: 'राहुल शर्मा', 
+                        username: 'rahul123', 
+                        email: 'rahul@example.com', 
+                        password: 'password123', 
+                        role: 'student', 
+                        status: 'active', 
+                        class: '10वीं', 
+                        school: 'BLCC स्कूल', 
+                        studentId: 'STU12345',
+                        photo: 'https://via.placeholder.com/150x150?text=Student+Photo'
+                    },
+                    { 
+                        name: 'प्रिया पाटील', 
+                        username: 'priya123', 
+                        email: 'priya@example.com', 
+                        password: 'password123', 
+                        role: 'student', 
+                        status: 'active', 
+                        class: '9वीं', 
+                        school: 'BLCC स्कूल', 
+                        studentId: 'STU12346',
+                        photo: 'https://via.placeholder.com/150x150?text=Student+Photo'
+                    },
+                    { 
+                        name: 'अमित कुमार', 
+                        username: 'amit123', 
+                        email: 'amit@example.com', 
+                        password: 'password123', 
+                        role: 'student', 
+                        status: 'active', 
+                        class: '11वीं', 
+                        school: 'BLCC स्कूल', 
+                        studentId: 'STU12347',
+                        photo: 'https://via.placeholder.com/150x150?text=Student+Photo'
+                    },
+                    { name: 'डॉ. शर्मा', username: 'sharma123', email: 'sharma@example.com', password: 'password123', role: 'teacher', status: 'active' },
+                    { name: 'डॉ. वर्मा', username: 'verma123', email: 'verma@example.com', password: 'password123', role: 'teacher', status: 'active' },
+                    { name: 'एडमिन', username: 'Abhi', email: 'admin@example.com', password: 'Abhi@7651', role: 'admin', status: 'active' }
+                ];
+                localStorage.setItem('blcc_users', JSON.stringify(users));
+            }
+        }
+        
+        // छात्रों को लोड करें
+        function loadStudents() {
+            students = users.filter(user => user.role === 'student');
+        }
+        
+        // लंबित क्विज़ लोड करें
+        function loadPendingQuizzes() {
+            pendingQuizzes = quizzes.filter(quiz => quiz.status === 'pending');
+            renderPendingQuizzes();
+        }
+        
+        // लंबित क्विज़ रेंडर करें
+        function renderPendingQuizzes() {
+            const pendingQuizzesContainer = document.getElementById('pending-quizzes');
+            pendingQuizzesContainer.innerHTML = '';
+            
+            if (pendingQuizzes.length === 0) {
+                pendingQuizzesContainer.innerHTML = '<p>कोई लंबित क्विज़ नहीं</p>';
+                return;
+            }
+            
+            pendingQuizzes.forEach((quiz, index) => {
+                const quizElement = document.createElement('div');
+                quizElement.className = 'pending-quiz';
+                quizElement.innerHTML = `
+                    <h4>${quiz.title}</h4>
+                    <p>शिक्षक: ${quiz.teacher}</p>
+                    <p>प्रश्न: ${quiz.questions.length}</p>
+                    <p>छात्र: ${quiz.assignedStudents.length}</p>
+                    <div class="quiz-actions">
+                        <button class="action-btn" onclick="approveQuiz(${index})">अप्रूव करें</button>
+                        <button class="action-btn delete-btn" onclick="rejectQuiz(${index})">रिजेक्ट करें</button>
+                    </div>
+                `;
+                pendingQuizzesContainer.appendChild(quizElement);
+            });
+        }
+        
+        // उपलब्ध क्विज़ लोड करें
+        function loadAvailableQuizzes() {
+            const availableQuizzesContainer = document.getElementById('available-quizzes-list');
+            availableQuizzesContainer.innerHTML = '';
+            
+            if (!currentUser) return;
+            
+            // सभी क्विज़ को localStorage से फिर से लोड करें
+            const storedQuizzes = localStorage.getItem('blcc_quizzes');
+            let latestQuizzes = [];
+            if (storedQuizzes) {
+                latestQuizzes = JSON.parse(storedQuizzes);
+            }
+            
+            console.log("लोडिंग उपलब्ध क्विज़ के लिए:", currentUser.username);
+            console.log("सभी क्विज़:", latestQuizzes);
+            
+            const availableQuizzes = latestQuizzes.filter(quiz => 
+                quiz.status === 'approved' && 
+                quiz.assignedStudents.includes(currentUser.username)
+            );
+            
+            console.log("उपलब्ध क्विज़:", availableQuizzes);
+            
+            if (availableQuizzes.length === 0) {
+                availableQuizzesContainer.innerHTML = '<p>कोई उपलब्ध क्विज़ नहीं</p>';
+                return;
+            }
+            
+            availableQuizzes.forEach((quiz, index) => {
+                const quizElement = document.createElement('div');
+                quizElement.className = 'available-quiz';
+                quizElement.innerHTML = `
+                    <h4>${quiz.title}</h4>
+                    <p>शिक्षक: ${quiz.teacher}</p>
+                    <p>प्रश्न: ${quiz.questions.length}</p>
+                    <p>अधिकतम अंक: ${quiz.questions.length * (quiz.marksPerQuestion || 10)}</p>
+                    <button class="action-btn" onclick="startQuiz('${quiz.id}')">क्विज शुरू करें</button>
+                `;
+                availableQuizzesContainer.appendChild(quizElement);
+            });
+        }
+        
+        // क्विज शुरू करें
+        function startQuiz(quizId) {
+            // सभी क्विज़ को localStorage से फिर से लोड करें
+            const storedQuizzes = localStorage.getItem('blcc_quizzes');
+            let latestQuizzes = [];
+            if (storedQuizzes) {
+                latestQuizzes = JSON.parse(storedQuizzes);
+            }
+            
+            currentQuiz = latestQuizzes.find(quiz => quiz.id == quizId);
+            
+            if (!currentQuiz) {
+                alert('क्विज नहीं मिली!');
+                return;
+            }
+            
+            currentQuestion = 0;
+            score = 0;
+            timeRemaining = 1800;
+            studentAnswers = new Array(currentQuiz.questions.length).fill(null);
+            
+            document.getElementById('student-name').textContent = currentUser.name;
+            document.getElementById('student-class').textContent = currentUser.class || '10वीं';
+            document.getElementById('student-school').textContent = currentUser.school || 'BLCC स्कूल';
+            document.getElementById('student-id').textContent = currentUser.studentId || 'STU' + Math.floor(10000 + Math.random() * 90000);
+            document.getElementById('student-image').src = currentUser.photo || 'https://via.placeholder.com/150x150?text=Student+Photo';
+            
+            document.getElementById('total-questions').textContent = currentQuiz.questions.length;
+            document.getElementById('current-score').textContent = score;
+            
+            startTimer();
+            loadQuizQuestion();
+            showSection('quiz-interface');
+        }
+        
+        // टाइमर शुरू करें
+        function startTimer() {
+            updateTimerDisplay();
+            
+            if (quizTimer) {
+                clearInterval(quizTimer);
+            }
+            
+            quizTimer = setInterval(function() {
+                timeRemaining--;
+                updateTimerDisplay();
+                
+                if (timeRemaining <= 0) {
+                    clearInterval(quizTimer);
+                    alert('समय समाप्त! आपका क्विज स्वचालित रूप से जमा किया जा रहा है।');
+                    submitQuizInterface();
+                }
+            }, 1000);
+        }
+        
+        // टाइमर डिस्प्ले अपडेट करें
+        function updateTimerDisplay() {
+            const minutes = Math.floor(timeRemaining / 60);
+            const seconds = timeRemaining % 60;
+            document.getElementById('time-remaining').textContent = 
+                `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+        }
+        
+        // क्विज प्रश्न लोड करें
+        function loadQuizQuestion() {
+            if (!currentQuiz || currentQuestion >= currentQuiz.questions.length) {
+                return;
+            }
+            
+            const question = currentQuiz.questions[currentQuestion];
+            
+            document.getElementById('current-question-num').textContent = currentQuestion + 1;
+            document.getElementById('quiz-question-text').textContent = question.question;
+            
+            const optionsContainer = document.getElementById('quiz-options-container');
+            optionsContainer.innerHTML = '';
+            
+            question.options.forEach((option, index) => {
+                const optionElement = document.createElement('div');
+                optionElement.className = 'quiz-option';
+                optionElement.textContent = option;
+                optionElement.onclick = function() {
+                    selectQuizOption(this, index + 1);
+                };
+                
+                if (studentAnswers[currentQuestion] === index + 1) {
+                    optionElement.classList.add('selected');
+                }
+                
+                optionsContainer.appendChild(optionElement);
+            });
+            
+            document.getElementById('prev-question-btn').disabled = currentQuestion === 0;
+            document.getElementById('next-question-btn').style.display = 
+                currentQuestion < currentQuiz.questions.length - 1 ? 'inline-block' : 'none';
+            document.getElementById('submit-quiz-btn').style.display = 
+                currentQuestion === currentQuiz.questions.length - 1 ? 'inline-block' : 'none';
+        }
+        
+        // क्विज विकल्प चुनें
+        function selectQuizOption(optionElement, selectedOption) {
+            const options = document.querySelectorAll('.quiz-option');
+            options.forEach(opt => opt.classList.remove('selected'));
+            
+            optionElement.classList.add('selected');
+            studentAnswers[currentQuestion] = selectedOption;
+        }
+        
+        // अगला क्विज प्रश्न
+        function nextQuizQuestion() {
+            if (currentQuestion < currentQuiz.questions.length - 1) {
+                currentQuestion++;
+                loadQuizQuestion();
+            }
+        }
+        
+        // पिछला क्विज प्रश्न
+        function prevQuizQuestion() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                loadQuizQuestion();
+            }
+        }
+        
+        // क्विज इंटरफेस जमा करें
+        function submitQuizInterface() {
+            if (quizTimer) {
+                clearInterval(quizTimer);
+            }
+            
+            const result = calculateQuizResult();
+            alert(`क्विज समाप्त! आपका अंतिम स्कोर: ${result.score}/${result.totalMarks}`);
+            
+            saveQuizResult(result);
+            
+            const leaderboard = document.getElementById('leaderboard');
+            const newScore = document.createElement('li');
+            newScore.innerHTML = `<span>${currentUser ? currentUser.name : 'अतिथि'}</span> <span>${result.score}</span>`;
+            leaderboard.prepend(newScore);
+            
+            showSection('student-dashboard');
+        }
+        
+        // क्विज परिणाम की गणना करें
+        function calculateQuizResult() {
+            let correctAnswers = 0;
+            const totalQuestions = currentQuiz.questions.length;
+            const marksPerQuestion = currentQuiz.marksPerQuestion || 10;
+            const totalMarks = totalQuestions * marksPerQuestion;
+            
+            for (let i = 0; i < totalQuestions; i++) {
+                if (studentAnswers[i] === currentQuiz.questions[i].correct) {
+                    correctAnswers++;
+                }
+            }
+            
+            const score = correctAnswers * marksPerQuestion;
+            const percentage = (score / totalMarks) * 100;
+            
+            return {
+                quizId: currentQuiz.id,
+                quizTitle: currentQuiz.title,
+                studentId: currentUser.username,
+                studentName: currentUser.name,
+                score: score,
+                totalMarks: totalMarks,
+                correctAnswers: correctAnswers,
+                wrongAnswers: totalQuestions - correctAnswers,
+                percentage: percentage,
+                answers: studentAnswers.slice(),
+                timestamp: new Date().toISOString()
+            };
+        }
+        
+        // क्विज परिणाम सहेजें
+        function saveQuizResult(result) {
+            quizResults.push(result);
+            saveQuizResults();
+            
+            if (currentUser.role === 'teacher') {
+                displayQuizResults();
+            }
+        }
+        
+        // डैशबोर्ड पर वापस जाएं
+        function backToDashboard() {
+            if (confirm('क्या आप वाकई क्विज छोड़कर डैशबोर्ड पर वापस जाना चाहते हैं? आपका प्रगति सुरक्षित नहीं किया जाएगा।')) {
+                if (quizTimer) {
+                    clearInterval(quizTimer);
+                }
+                showSection('student-dashboard');
+            }
+        }
+        
+        // क्विज अप्रूव करें
+        function approveQuiz(quizIndex) {
+            const quiz = pendingQuizzes[quizIndex];
+            quiz.status = 'approved';
+            
+            const mainQuizIndex = quizzes.findIndex(q => q.id === quiz.id);
+            if (mainQuizIndex !== -1) {
+                quizzes[mainQuizIndex].status = 'approved';
+                localStorage.setItem('blcc_quizzes', JSON.stringify(quizzes));
+            }
+            
+            pendingQuizzes.splice(quizIndex, 1);
+            renderPendingQuizzes();
+            alert('क्विज अप्रूव हो गई है!');
+        }
+        
+        // क्विज रिजेक्ट करें
+        function rejectQuiz(quizIndex) {
+            const quiz = pendingQuizzes[quizIndex];
+            
+            const mainQuizIndex = quizzes.findIndex(q => q.id === quiz.id);
+            if (mainQuizIndex !== -1) {
+                quizzes.splice(mainQuizIndex, 1);
+                localStorage.setItem('blcc_quizzes', JSON.stringify(quizzes));
+            }
+            
+            pendingQuizzes.splice(quizIndex, 1);
+            renderPendingQuizzes();
+            alert('क्विज रिजेक्ट हो गई है!');
+        }
+        
+        // अनुभाग दिखाना
+        function showSection(section) {
+            document.getElementById('home-section').classList.add('hidden');
+            document.getElementById('student-dashboard').classList.add('hidden');
+            document.getElementById('admin-section').classList.add('hidden');
+            document.getElementById('teacher-section').classList.add('hidden');
+            document.getElementById('quiz-interface-section').classList.add('hidden');
+            
+            document.getElementById('home-section').classList.remove('visible');
+            document.getElementById('student-dashboard').classList.remove('visible');
+            document.getElementById('admin-section').classList.remove('visible');
+            document.getElementById('teacher-section').classList.remove('visible');
+            document.getElementById('quiz-interface-section').classList.remove('visible');
+            
+            if (section === 'home') {
+                document.getElementById('home-section').classList.add('visible');
+                // होम सेक्शन में क्विज रीसेट करें
+                currentQuestion = 0;
+                score = 0;
+                document.getElementById('user-score').textContent = score;
+                loadQuestion();
+            } else if (section === 'student-dashboard' && currentUser && currentUser.role === 'student') {
+                document.getElementById('student-dashboard').classList.add('visible');
+                updateStudentDashboard();
+                loadAvailableQuizzes();
+                // छात्र डैशबोर्ड लोगो अपडेट करें
+                loadStudentDashboardLogo();
+            } else if (section === 'admin' && currentUser && currentUser.role === 'admin') {
+                document.getElementById('admin-section').classList.add('visible');
+                populateUserTable();
+                loadPendingQuizzes();
+            } else if (section === 'teacher' && currentUser && currentUser.role === 'teacher') {
+                document.getElementById('teacher-section').classList.add('visible');
+                // शिक्षक का नाम दिखाएं
+                document.getElementById('teacher-display-name').textContent = currentUser.name;
+                populateStudentSelection();
+                populateTeacherStudentsTable();
+                displayQuizResults();
+            } else if (section === 'quiz-interface' && currentUser && currentUser.role === 'student') {
+                document.getElementById('quiz-interface-section').classList.add('visible');
+            } else if (section === 'quiz' && currentUser) {
+                document.getElementById('home-section').classList.add('visible');
+                if (currentQuiz) {
+                    loadQuestion();
+                }
+            } else {
+                document.getElementById('home-section').classList.add('visible');
+                if (!currentUser) {
+                    alert('कृपया पहले लॉगिन करें');
+                }
+            }
+        }
+        
+        // छात्र डैशबोर्ड अपडेट करें
+        function updateStudentDashboard() {
+            if (currentUser && currentUser.role === 'student') {
+                document.getElementById('welcome-message').textContent = `नमस्ते ${currentUser.name}, आपका स्वागत है!`;
+                
+                document.getElementById('student-display-name').textContent = currentUser.name;
+                document.getElementById('student-display-class').textContent = `कक्षा: ${currentUser.class || '10वीं'}`;
+                document.getElementById('student-display-school').textContent = `स्कूल: ${currentUser.school || 'BLCC स्कूल'}`;
+                document.getElementById('student-avatar').src = currentUser.photo || 'https://via.placeholder.com/80x80?text=Student';
+                
+                const studentResults = quizResults.filter(result => result.studentId === currentUser.username);
+                const totalScore = studentResults.reduce((sum, result) => sum + result.score, 0);
+                const completedQuizzes = studentResults.length;
+                const averageScore = completedQuizzes > 0 ? Math.round(totalScore / completedQuizzes) : 0;
+                
+                document.getElementById('total-score').textContent = totalScore;
+                document.getElementById('completed-quizzes').textContent = completedQuizzes;
+                document.getElementById('average-score').textContent = averageScore;
+                document.getElementById('student-rank').textContent = '#' + Math.floor(Math.random() * 50);
+                
+                updateQuizHistory(studentResults);
+            }
+        }
+        
+        // क्विज इतिहास अपडेट करें
+        function updateQuizHistory(studentResults) {
+            const quizHistoryList = document.getElementById('quiz-history-list');
+            quizHistoryList.innerHTML = '';
+            
+            if (studentResults.length === 0) {
+                quizHistoryList.innerHTML = '<p>अभी तक कोई क्विज पूरी नहीं की गई</p>';
+                return;
+            }
+            
+            const recentResults = studentResults.slice(-5).reverse();
+            
+            recentResults.forEach(result => {
+                const historyItem = document.createElement('div');
+                historyItem.className = 'history-item';
+                historyItem.innerHTML = `
+                    <div>
+                        <h4>${result.quizTitle}</h4>
+                        <p>${new Date(result.timestamp).toLocaleDateString('hi-IN')}</p>
+                    </div>
+                    <div class="score-badge">
+                        <span class="stat-value">${result.score}/${result.totalMarks}</span>
+                    </div>
+                `;
+                quizHistoryList.appendChild(historyItem);
+            });
+        }
+        
+        // फॉर्म टॉगल functionality
+        function showForm(formType) {
+            document.getElementById('login-form').classList.toggle('hidden', formType !== 'login');
+            document.getElementById('register-form').classList.toggle('hidden', formType !== 'register');
+            
+            const buttons = document.querySelectorAll('.form-toggle button');
+            buttons[0].classList.toggle('active', formType === 'login');
+            buttons[1].classList.toggle('active', formType === 'register');
+        }
+        
+        // लॉगिन functionality
+        function login(event) {
+            event.preventDefault();
+            const username = document.getElementById('login-username').value;
+            const password = document.getElementById('login-password').value;
+            const role = document.getElementById('login-role').value;
+            
+            if (role === 'admin') {
+                if (username === 'Abhi' && password === 'Abhi@7651') {
+                    currentUser = { 
+                        name: 'एडमिन', 
+                        username: 'Abhi', 
+                        email: 'admin@example.com', 
+                        role: 'admin', 
+                        status: 'active' 
+                    };
+                    document.getElementById('logout-btn').classList.remove('hidden');
+                    document.getElementById('student-dash-btn').classList.add('hidden');
+                    alert('एडमिन के रूप में लॉगिन सफल!');
+                    showSection('admin');
+                    return;
+                } else {
+                    alert('गलत एडमिन उपयोगकर्ता नाम या पासवर्ड');
+                    return;
+                }
+            }
+            
+            const user = users.find(u => u.username === username && u.password === password && u.role === role);
+            
+            if (user) {
+                if (user.status === 'blocked') {
+                    alert('आपका खाता ब्लॉक किया गया है। कृपया एडमिन से संपर्क करें।');
+                    return;
+                }
+                
+                currentUser = user;
+                document.getElementById('logout-btn').classList.remove('hidden');
+                
+                if (user.role === 'student') {
+                    document.getElementById('student-dash-btn').classList.remove('hidden');
+                } else {
+                    document.getElementById('student-dash-btn').classList.add('hidden');
+                }
+                
+                alert('लॉगिन सफल!');
+                
+                if (role === 'teacher') {
+                    showSection('teacher');
+                } else if (role === 'student') {
+                    showSection('student-dashboard');
+                } else {
+                    showSection('quiz');
+                }
+            } else {
+                alert('गलत उपयोगकर्ता नाम, पासवर्ड या भूमिका');
+            }
+        }
+        
+        // रजिस्ट्रेशन functionality
+        function register(event) {
+            event.preventDefault();
+            const name = document.getElementById('reg-name').value;
+            const email = document.getElementById('reg-email').value;
+            const username = document.getElementById('reg-username').value;
+            const password = document.getElementById('reg-password').value;
+            const role = document.getElementById('reg-role').value;
+            
+            if (users.some(u => u.username === username)) {
+                alert('यह उपयोगकर्ता नाम पहले से मौजूद है। कृपया कोई अन्य नाम चुनें।');
+                return;
+            }
+            
+            if (name && email && username && password) {
+                const newUser = {
+                    name,
+                    email,
+                    username,
+                    password,
+                    role,
+                    status: 'active',
+                    class: role === 'student' ? '10वीं' : '',
+                    school: role === 'student' ? 'BLCC स्कूल' : '',
+                    studentId: role === 'student' ? 'STU' + Math.floor(10000 + Math.random() * 90000) : '',
+                    photo: role === 'student' ? 'https://via.placeholder.com/150x150?text=Student+Photo' : ''
+                };
+                
+                users.push(newUser);
+                localStorage.setItem('blcc_users', JSON.stringify(users));
+                
+                // छात्र सूची अपडेट करें
+                loadStudents();
+                
+                // शिक्षक डैशबोर्ड अपडेट करें
+                if (document.getElementById('teacher-section').classList.contains('visible')) {
+                    populateStudentSelection();
+                    populateTeacherStudentsTable();
+                }
+                
+                alert('रजिस्ट्रेशन सफल! अब आप लॉगिन कर सकते हैं');
+                showForm('login');
+                populateUserTable();
+            } else {
+                alert('कृपया सभी फ़ील्ड भरें');
+            }
+        }
+        
+        // लॉगआउट functionality
+        function logout() {
+            currentUser = null;
+            currentQuiz = null;
+            if (quizTimer) {
+                clearInterval(quizTimer);
+            }
+            document.getElementById('logout-btn').classList.add('hidden');
+            document.getElementById('student-dash-btn').classList.add('hidden');
+            showSection('home');
+            alert('लॉगआउट सफल!');
+        }
+        
+        // उपयोगकर्ता तालिका भरें
+        function populateUserTable() {
+            const userTableBody = document.getElementById('user-table-body');
+            userTableBody.innerHTML = '';
+            
+            users.forEach((user, index) => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${user.name}</td>
+                    <td>${user.username}</td>
+                    <td>${user.email}</td>
+                    <td>${user.role === 'student' ? 'छात्र' : user.role === 'teacher' ? 'शिक्षक' : 'एडमिन'}</td>
+                    <td>${user.status === 'active' ? 'सक्रिय' : 'ब्लॉक'}</td>
+                    <td>
+                        <button class="action-btn edit-btn" onclick="editStudentDetails(${index})">संपादित करें</button>
+                        <button class="action-btn delete-btn" onclick="deleteUser(${index})">हटाएं</button>
+                        ${user.status === 'active' ? 
+                            `<button class="action-btn block-btn" onclick="blockUser(${index})">ब्लॉक</button>` : 
+                            `<button class="action-btn unblock-btn" onclick="unblockUser(${index})">अनब्लॉक</button>`
+                        }
+                    </td>
+                `;
+                userTableBody.appendChild(row);
+            });
+        }
+        
+        // छात्र विवरण संपादित करें
+        function editStudentDetails(index) {
+            const user = users[index];
+            
+            if (user.role !== 'student') {
+                alert('केवल छात्रों के विवरण संपादित किए जा सकते हैं');
+                return;
+            }
+            
+            currentEditingStudent = index;
+            
+            document.getElementById('edit-student-name').value = user.name;
+            document.getElementById('edit-student-username').value = user.username;
+            document.getElementById('edit-student-email').value = user.email;
+            document.getElementById('edit-student-class').value = user.class || '';
+            document.getElementById('edit-student-school').value = user.school || '';
+            document.getElementById('edit-student-id').value = user.studentId || '';
+            
+            document.getElementById('student-details-modal').style.display = 'block';
+        }
+        
+        // छात्र विवरण सहेजें
+        function saveStudentDetails() {
+            if (currentEditingStudent === null) return;
+            
+            const name = document.getElementById('edit-student-name').value;
+            const username = document.getElementById('edit-student-username').value;
+            const email = document.getElementById('edit-student-email').value;
+            const studentClass = document.getElementById('edit-student-class').value;
+            const school = document.getElementById('edit-student-school').value;
+            const studentId = document.getElementById('edit-student-id').value;
+            
+            const photoInput = document.getElementById('edit-student-photo');
+            if (photoInput.files.length > 0) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    users[currentEditingStudent].photo = e.target.result;
+                    users[currentEditingStudent].name = name;
+                    users[currentEditingStudent].username = username;
+                    users[currentEditingStudent].email = email;
+                    users[currentEditingStudent].class = studentClass;
+                    users[currentEditingStudent].school = school;
+                    users[currentEditingStudent].studentId = studentId;
+                    
+                    localStorage.setItem('blcc_users', JSON.stringify(users));
+                    populateUserTable();
+                    closeModal('student-details-modal');
+                    alert('छात्र विवरण सफलतापूर्वक अपडेट किए गए!');
+                    
+                    if (currentUser && currentUser.username === username) {
+                        currentUser = users[currentEditingStudent];
+                        updateStudentDashboard();
+                    }
+                    
+                    // शिक्षक डैशबोर्ड अपडेट करें
+                    if (document.getElementById('teacher-section').classList.contains('visible')) {
+                        populateTeacherStudentsTable();
+                    }
+                };
+                reader.readAsDataURL(photoInput.files[0]);
+            } else {
+                users[currentEditingStudent].name = name;
+                users[currentEditingStudent].username = username;
+                users[currentEditingStudent].email = email;
+                users[currentEditingStudent].class = studentClass;
+                users[currentEditingStudent].school = school;
+                users[currentEditingStudent].studentId = studentId;
+                
+                localStorage.setItem('blcc_users', JSON.stringify(users));
+                populateUserTable();
+                closeModal('student-details-modal');
+                alert('छात्र विवरण सफलतापूर्वक अपडेट किए गए!');
+                
+                if (currentUser && currentUser.username === username) {
+                    currentUser = users[currentEditingStudent];
+                    updateStudentDashboard();
+                }
+                
+                // शिक्षक डैशबोर्ड अपडेट करें
+                if (document.getElementById('teacher-section').classList.contains('visible')) {
+                    populateTeacherStudentsTable();
+                }
+            }
+        }
+        
+        // छात्र चयन भरें
+        function populateStudentSelection() {
+            const studentSelection = document.getElementById('student-selection');
+            studentSelection.innerHTML = '';
+            
+            students.forEach((student, index) => {
+                const studentItem = document.createElement('div');
+                studentItem.className = 'student-item';
+                studentItem.innerHTML = `
+                    <input type="checkbox" id="student-${index}" value="${student.username}">
+                    <label for="student-${index}">${student.name} (${student.username})</label>
+                `;
+                studentSelection.appendChild(studentItem);
+            });
+        }
+        
+        // शिक्षक छात्र तालिका भरें
+        function populateTeacherStudentsTable() {
+            const teacherStudentsTable = document.getElementById('teacher-students-table');
+            teacherStudentsTable.innerHTML = '';
+            
+            students.forEach(student => {
+                const studentResults = quizResults.filter(result => result.studentId === student.username);
+                const totalScore = studentResults.reduce((sum, result) => sum + result.score, 0);
+                const completedQuizzes = studentResults.length;
+                const averageScore = completedQuizzes > 0 ? Math.round(totalScore / completedQuizzes) : 0;
+                
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${student.name}</td>
+                    <td>${student.username}</td>
+                    <td>${student.email}</td>
+                    <td>${totalScore}</td>
+                    <td>${completedQuizzes}</td>
+                    <td>${averageScore}</td>
+                    <td>${student.status === 'active' ? 'सक्रिय' : 'ब्लॉक'}</td>
+                `;
+                teacherStudentsTable.appendChild(row);
+            });
+        }
+        
+        // क्विज फिल्टर भरें
+        function populateQuizFilter() {
+            const quizSelect = document.getElementById('quiz-select');
+            const studentSelect = document.getElementById('student-select');
+            
+            quizSelect.innerHTML = '<option value="">सभी क्विज़</option>';
+            const teacherQuizzes = quizzes.filter(quiz => quiz.teacher === currentUser?.username);
+            teacherQuizzes.forEach(quiz => {
+                const option = document.createElement('option');
+                option.value = quiz.id;
+                option.textContent = quiz.title;
+                quizSelect.appendChild(option);
+            });
+            
+            studentSelect.innerHTML = '<option value="">सभी छात्र</option>';
+            students.forEach(student => {
+                const option = document.createElement('option');
+                option.value = student.username;
+                option.textContent = student.name;
+                studentSelect.appendChild(option);
+            });
+        }
+        
+        // क्विज परिणाम दिखाएं
+        function displayQuizResults() {
+            const quizResultsContainer = document.getElementById('quiz-results-container');
+            quizResultsContainer.innerHTML = '';
+            
+            const selectedQuizId = document.getElementById('quiz-select').value;
+            const selectedStudentId = document.getElementById('student-select').value;
+            const searchText = document.getElementById('search-student').value.toLowerCase();
+            
+            let filteredResults = quizResults.filter(result => {
+                const quiz = quizzes.find(q => q.id === result.quizId);
+                if (!quiz || quiz.teacher !== currentUser.username) return false;
+                
+                if (selectedQuizId && result.quizId != selectedQuizId) return false;
+                if (selectedStudentId && result.studentId !== selectedStudentId) return false;
+                if (searchText && !result.studentName.toLowerCase().includes(searchText)) return false;
+                
+                return true;
+            });
+            
+            const resultsByQuiz = {};
+            filteredResults.forEach(result => {
+                if (!resultsByQuiz[result.quizId]) {
+                    resultsByQuiz[result.quizId] = [];
+                }
+                resultsByQuiz[result.quizId].push(result);
+            });
+            
+            if (Object.keys(resultsByQuiz).length === 0) {
+                quizResultsContainer.innerHTML = '<p>कोई परिणाम नहीं मिला</p>';
+                return;
+            }
+            
+            for (const quizId in resultsByQuiz) {
+                const quiz = quizzes.find(q => q.id == quizId);
+                if (!quiz) continue;
+                
+                const quizResultsList = resultsByQuiz[quizId];
+                
+                const quizResultItem = document.createElement('div');
+                quizResultItem.className = 'quiz-result-item';
+                
+                quizResultItem.innerHTML = `
+                    <div class="quiz-result-header" onclick="toggleResultDetails(${quizId})">
+                        <h4>${quiz.title}</h4>
+                        <span>छात्र: ${quizResultsList.length}</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="quiz-result-details" id="details-${quizId}">
+                    </div>
+                `;
+                
+                quizResultsContainer.appendChild(quizResultItem);
+                
+                const detailsContainer = document.getElementById(`details-${quizId}`);
+                quizResultsList.forEach(result => {
+                    const student = users.find(u => u.username === result.studentId);
+                    
+                    const studentResult = document.createElement('div');
+                    studentResult.className = 'student-result';
+                    
+                    studentResult.innerHTML = `
+                        <div>
+                            <div style="display: flex; align-items: center; margin-bottom: 10px;">
+                                <img src="${student?.photo || 'https://via.placeholder.com/40x40?text=Student'}" alt="छात्र फोटो" style="width: 40px; height: 40px; border-radius: 50%; margin-right: 10px;">
+                                <div>
+                                    <h5>${result.studentName}</h5>
+                                    <p>कक्षा: ${student?.class || 'N/A'}</p>
+                                </div>
+                            </div>
+                            <p>${new Date(result.timestamp).toLocaleString('hi-IN')}</p>
+                            <div class="result-stats">
+                                <span class="stat-badge">कुल अंक: ${result.totalMarks}</span>
+                                <span class="stat-badge">प्राप्त अंक: ${result.score}</span>
+                                <span class="stat-badge">सही: ${result.correctAnswers}</span>
+                                <span class="stat-badge">प्रतिशत: ${result.percentage.toFixed(1)}%</span>
+                            </div>
+                        </div>
+                        <div>
+                            <button class="action-btn" onclick="viewDetailedResult('${result.quizId}', '${result.studentId}')">विस्तृत देखें</button>
+                        </div>
+                    `;
+                    
+                    detailsContainer.appendChild(studentResult);
+                });
+            }
+        }
+        
+        // परिणाम विवरण टॉगल करें
+        function toggleResultDetails(quizId) {
+            const details = document.getElementById(`details-${quizId}`);
+            details.style.display = details.style.display === 'none' ? 'block' : 'none';
+            
+            const icon = details.previousElementSibling.querySelector('i');
+            icon.classList.toggle('fa-chevron-down');
+            icon.classList.toggle('fa-chevron-up');
+        }
+        
+        // विस्तृत परिणाम देखें
+        function viewDetailedResult(quizId, studentId) {
+            const result = quizResults.find(r => r.quizId == quizId && r.studentId === studentId);
+            if (!result) return;
+            
+            const quiz = quizzes.find(q => q.id == quizId);
+            if (!quiz) return;
+            
+            const student = users.find(u => u.username === studentId);
+            
+            document.getElementById('detailed-student-photo').src = student?.photo || 'https://via.placeholder.com/100x100?text=Student';
+            document.getElementById('detailed-student-name').textContent = result.studentName;
+            document.getElementById('detailed-student-class').textContent = student?.class || 'N/A';
+            document.getElementById('detailed-student-school').textContent = student?.school || 'N/A';
+            document.getElementById('detailed-student-id').textContent = student?.studentId || 'N/A';
+            
+            document.getElementById('detailed-quiz-title').textContent = quiz.title;
+            document.getElementById('detailed-quiz-date').textContent = new Date(result.timestamp).toLocaleDateString('hi-IN');
+            
+            document.getElementById('detailed-total-marks').textContent = result.totalMarks;
+            document.getElementById('detailed-obtained-marks').textContent = result.score;
+            document.getElementById('detailed-percentage').textContent = result.percentage.toFixed(1) + '%';
+            document.getElementById('detailed-correct-answers').textContent = result.correctAnswers;
+            
+            const questionsContainer = document.getElementById('detailed-questions-container');
+            questionsContainer.innerHTML = '';
+            
+            quiz.questions.forEach((question, index) => {
+                const studentAnswer = result.answers[index];
+                const isCorrect = studentAnswer === question.correct;
+                
+                const questionResultItem = document.createElement('div');
+                questionResultItem.className = `question-result-item ${isCorrect ? 'correct' : 'incorrect'}`;
+                
+                questionResultItem.innerHTML = `
+                    <div class="question-text">प्रश्न ${index + 1}: ${question.question}</div>
+                    <div class="answer-comparison">
+                        <div class="student-answer">
+                            <div class="answer-label">छात्र का उत्तर:</div>
+                            <div class="answer-text ${isCorrect ? 'correct' : 'incorrect'}">
+                                ${studentAnswer ? question.options[studentAnswer - 1] : 'कोई उत्तर नहीं'}
+                            </div>
+                        </div>
+                        <div class="correct-answer">
+                            <div class="answer-label">सही उत्तर:</div>
+                            <div class="answer-text correct">${question.options[question.correct - 1]}</div>
+                        </div>
+                    </div>
+                `;
+                
+                questionsContainer.appendChild(questionResultItem);
+            });
+            
+            document.getElementById('detailed-result-modal').style.display = 'block';
+        }
+        
+        // विस्तृत परिणाम मोडल बंद करें
+        function closeDetailedResultModal() {
+            document.getElementById('detailed-result-modal').style.display = 'none';
+        }
+        
+        // परिणाम फिल्टर करें
+        function filterResults() {
+            displayQuizResults();
+        }
+        
+        // उपयोगकर्ता हटाएं
+        function deleteUser(index) {
+            if (confirm('क्या आप वाकई इस उपयोगकर्ता को हटाना चाहते हैं?')) {
+                users.splice(index, 1);
+                localStorage.setItem('blcc_users', JSON.stringify(users));
+                populateUserTable();
+                loadStudents();
+                
+                // शिक्षक डैशबोर्ड अपडेट करें
+                if (document.getElementById('teacher-section').classList.contains('visible')) {
+                    populateStudentSelection();
+                    populateTeacherStudentsTable();
+                }
+                
+                alert('उपयोगकर्ता सफलतापूर्वक हटाया गया');
+            }
+        }
+        
+        // उपयोगकर्ता ब्लॉक करें
+        function blockUser(index) {
+            users[index].status = 'blocked';
+            localStorage.setItem('blcc_users', JSON.stringify(users));
+            populateUserTable();
+            alert('उपयोगकर्ता सफलतापूर्वक ब्लॉक किया गया');
+            if (currentUser && currentUser.username === users[index].username) {
+                logout();
+            }
+            
+            // शिक्षक डैशबोर्ड अपडेट करें
+            if (document.getElementById('teacher-section').classList.contains('visible')) {
+                populateTeacherStudentsTable();
+            }
+        }
+        
+        // उपयोगकर्ता अनब्लॉक करें
+        function unblockUser(index) {
+            users[index].status = 'active';
+            localStorage.setItem('blcc_users', JSON.stringify(users));
+            populateUserTable();
+            alert('उपयोगकर्ता सफलतापूर्वक अनब्लॉक किया गया');
+            
+            // शिक्षक डैशबोर्ड अपडेट करें
+            if (document.getElementById('teacher-section').classList.contains('visible')) {
+                populateTeacherStudentsTable();
+            }
+        }
+        
+        // सभी छात्रों को चुनें
+        function selectAllStudents() {
+            const checkboxes = document.querySelectorAll('#student-selection input[type="checkbox"]');
+            checkboxes.forEach(checkbox => {
+                checkbox.checked = true;
+            });
+        }
+        
+        // सभी छात्रों को हटाएं
+        function deselectAllStudents() {
+            const checkboxes = document.querySelectorAll('#student-selection input[type="checkbox"]');
+            checkboxes.forEach(checkbox => {
+                checkbox.checked = false;
+            });
+        }
+        
+        // प्रश्न जोड़ें
+        function addQuestion() {
+            const quizQuestions = document.getElementById('quiz-questions');
+            const newQuestion = document.createElement('div');
+            newQuestion.className = 'question-input';
+            newQuestion.innerHTML = `
+                <textarea placeholder="प्रश्न लिखें" rows="3" class="quiz-question"></textarea>
+                
+                <h4>विकल्प:</h4>
+                <div class="option-input">
+                    <input type="radio" name="correct-answer-${questionCount}" value="1">
+                    <input type="text" placeholder="विकल्प 1" class="option-text">
+                </div>
+                <div class="option-input">
+                    <input type="radio" name="correct-answer-${questionCount}" value="2">
+                    <input type="text" placeholder="विकल्प 2" class="option-text">
+                </div>
+                <div class="option-input">
+                    <input type="radio" name="correct-answer-${questionCount}" value="3">
+                    <input type="text" placeholder="विकल्प 3" class="option-text">
+                </div>
+                <div class="option-input">
+                    <input type="radio" name="correct-answer-${questionCount}" value="4">
+                    <input type="text" placeholder="विकल्प 4" class="option-text">
+                </div>
+                <button onclick="removeQuestion(this)" class="action-btn delete-btn">प्रश्न हटाएं</button>
+            `;
+            quizQuestions.appendChild(newQuestion);
+            questionCount++;
+        }
+        
+        // प्रश्न हटाएं
+        function removeQuestion(button) {
+            const questionDiv = button.parentElement;
+            questionDiv.remove();
+        }
+        
+        // क्विज बनाएं
+        function createQuiz() {
+            const titleInput = document.getElementById('quiz-title');
+            const marksInput = document.getElementById('quiz-marks');
+            const title = titleInput.value.trim();
+            const marksPerQuestion = parseInt(marksInput.value);
+            
+            if (!title) {
+                alert('कृपया क्विज का शीर्षक दर्ज करें');
+                return;
+            }
+            
+            if (isNaN(marksPerQuestion) || marksPerQuestion < 1) {
+                alert('कृपया वैध अंक दर्ज करें');
+                return;
+            }
+            
+            const selectedStudents = [];
+            document.querySelectorAll('#student-selection input[type="checkbox"]:checked').forEach(checkbox => {
+                selectedStudents.push(checkbox.value);
+            });
+            
+            console.log("चुने गए छात्र:", selectedStudents);
+            
+            if (selectedStudents.length === 0) {
+                alert('कृपया कम से कम एक छात्र चुनें');
+                return;
+            }
+            
+            const questions = [];
+            const questionInputs = document.querySelectorAll('.question-input');
+            
+            questionInputs.forEach((questionInput, index) => {
+                const questionText = questionInput.querySelector('.quiz-question').value;
+                const options = questionInput.querySelectorAll('.option-text');
+                let correctAnswer = null;
+                
+                questionInput.querySelectorAll('input[type="radio"]').forEach((radio, i) => {
+                    if (radio.checked) {
+                        correctAnswer = i + 1;
+                    }
+                });
+                
+                if (questionText && options[0].value && options[1].value && options[2].value && options[3].value && correctAnswer) {
+                    questions.push({
+                        question: questionText,
+                        options: [options[0].value, options[1].value, options[2].value, options[3].value],
+                        correct: correctAnswer
+                    });
+                }
+            });
+            
+            if (questions.length === 0) {
+                alert('कृपया कम से कम एक वैध प्रश्न जोड़ें');
+                return;
+            }
+            
+            const newQuiz = {
+                id: Date.now(),
+                title: title,
+                teacher: currentUser.username,
+                questions: questions,
+                marksPerQuestion: marksPerQuestion,
+                assignedStudents: selectedStudents,
+                status: 'approved' // सीधे छात्रों को भेजने के लिए approved कर दें
+            };
+            
+            console.log("नई क्विज:", newQuiz);
+            
+            quizzes.push(newQuiz);
+            localStorage.setItem('blcc_quizzes', JSON.stringify(quizzes));
+            
+            loadPendingQuizzes();
+            
+            document.getElementById('modal-message').textContent = 
+                `क्विज सफलतापूर्वक बनाई गई और ${selectedStudents.length} छात्रों को भेजी गई!`;
+            document.getElementById('success-modal').style.display = 'block';
+            
+            titleInput.value = '';
+            marksInput.value = '10';
+            document.querySelectorAll('.quiz-question').forEach(input => input.value = '');
+            document.querySelectorAll('.option-text').forEach(input => input.value = '');
+            document.querySelectorAll('input[type="radio"]').forEach(radio => radio.checked = false);
+            deselectAllStudents();
+        }
+        
+        // मोडल बंद करें
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+            currentEditingStudent = null;
+        }
+        
+        // विजेता स्लाइडर अपडेट करें
+        function updateWinnerSlider() {
+            const slider = document.getElementById('winners-slider');
+            slider.style.transform = `translateX(-${currentSlide * 100}%)`;
+        }
+        
+        // अगला विजेता दिखाएं
+        function nextWinner() {
+            if (winners.length === 0) return;
+            currentSlide = (currentSlide + 1) % winners.length;
+            updateWinnerSlider();
+        }
+        
+        // पिछला विजेता दिखाएं
+        function prevWinner() {
+            if (winners.length === 0) return;
+            currentSlide = (currentSlide - 1 + winners.length) % winners.length;
+            updateWinnerSlider();
+        }
+        
+        // विजेता इमेज अपलोड करें
+        function uploadWinner() {
+            const fileInput = document.getElementById('winner-image-upload');
+            const nameInput = document.getElementById('winner-name');
+            const scoreInput = document.getElementById('winner-score');
+            
+            if (fileInput.files.length > 0 && nameInput.value && scoreInput.value) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const newWinner = {
+                        name: nameInput.value,
+                        score: parseInt(scoreInput.value),
+                        image: e.target.result
+                    };
+                    
+                    winners.push(newWinner);
+                    localStorage.setItem('blcc_winners', JSON.stringify(winners));
+                    
+                    renderWinners();
+                    
+                    alert('विजेता की छवि सफलतापूर्वक अपलोड की गई!');
+                    fileInput.value = '';
+                    nameInput.value = '';
+                    scoreInput.value = '';
+                };
+                reader.readAsDataURL(fileInput.files[0]);
+            } else {
+                alert('कृपया सभी फ़ील्ड भरें');
+            }
+        }
+        
+        // लोगो अपलोड करें
+        function uploadLogo() {
+            const fileInput = document.getElementById('logo-upload');
+            
+            if (fileInput.files.length > 0) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.getElementById('quiz-logo').src = e.target.result;
+                    document.getElementById('quiz-logo-large').src = e.target.result;
+                };
+                reader.readAsDataURL(fileInput.files[0]);
+                alert('लोगो सफलतापूर्वक अपलोड किया गया!');
+                fileInput.value = '';
+            } else {
+                alert('कृपया एक फाइल चुनें');
+            }
+        }
+        
+        // छात्र डैशबोर्ड लोगो अपलोड करें
+        function uploadStudentDashboardLogo() {
+            const fileInput = document.getElementById('student-dashboard-logo-upload');
+            
+            if (fileInput.files.length > 0) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.getElementById('student-dashboard-logo').src = e.target.result;
+                    localStorage.setItem('blcc_student_dashboard_logo', e.target.result);
+                };
+                reader.readAsDataURL(fileInput.files[0]);
+                alert('छात्र डैशबोर्ड लोगो सफलतापूर्वक अपलोड किया गया!');
+                fileInput.value = '';
+            } else {
+                alert('कृपया एक फाइल चुनें');
+            }
+        }
+        
+        // क्विज functionality
+        const demoQuizData = [
+            {
+                question: "भारत की राजधानी क्या है?",
+                options: ["मुंबई", "दिल्ली", "कोलकाता", "चेन्नई"],
+                correct: 2
+            },
+            {
+                question: "गंगा नदी कहाँ से निकलती है?",
+                options: ["गंगोत्री", "यमुनोत्री", "केदारनाथ", "बद्रीनाथ"],
+                correct: 1
+            },
+            {
+                question: "सूर्य ग्रहण कब होता है?",
+                options: ["अमावस्या को", "पूर्णिमा को", "अष्टमी को", "पूर्णिमा के बाद"],
+                correct: 1
+            }
+        ];
+        
+        // प्रश्न लोड करना
+        function loadQuestion() {
+            let questions;
+            
+            if (currentQuiz) {
+                questions = currentQuiz.questions;
+            } else {
+                questions = demoQuizData;
+            }
+            
+            if (currentQuestion >= questions.length) {
+                alert("क्विज समाप्त!");
+                return;
+            }
+            
+            const questionText = document.getElementById('question-text');
+            const options = document.querySelectorAll('.option');
+            const questionNumber = document.getElementById('question-number');
+            
+            questionNumber.textContent = currentQuestion + 1;
+            questionText.textContent = questions[currentQuestion].question;
+            
+            options.forEach((option, index) => {
+                option.textContent = questions[currentQuestion].options[index];
+                option.classList.remove('correct', 'incorrect');
+                option.disabled = false;
+            });
+        }
+        
+        // उत्तर चेक करना
+        function checkAnswer(selectedOption) {
+            let questions;
+            let correctAnswer;
+            
+            if (currentQuiz) {
+                questions = currentQuiz.questions;
+                correctAnswer = questions[currentQuestion].correct;
+            } else {
+                questions = demoQuizData;
+                correctAnswer = questions[currentQuestion].correct;
+            }
+            
+            const options = document.querySelectorAll('.option');
+            
+            options.forEach(option => {
+                option.classList.remove('correct', 'incorrect');
+                option.disabled = true;
+            });
+            
+            options[correctAnswer - 1].classList.add('correct');
+            
+            if (selectedOption !== correctAnswer) {
+                options[selectedOption - 1].classList.add('incorrect');
+            } else {
+                score += 10;
+                document.getElementById('user-score').textContent = score;
+            }
+        }
+        
+        // अगला प्रश्न
+        function nextQuestion() {
+            let questions;
+            
+            if (currentQuiz) {
+                questions = currentQuiz.questions;
+            } else {
+                questions = demoQuizData;
+            }
+            
+            if (currentQuestion < questions.length - 1) {
+                currentQuestion++;
+                loadQuestion();
+            }
+        }
+        
+        // पिछला प्रश्न
+        function prevQuestion() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                loadQuestion();
+            }
+        }
+        
+        // क्विज जमा करना
+        function submitQuiz() {
+            if (confirm('क्या आप क्विज जमा करना चाहते हैं?')) {
+                alert(`क्विज समाप्त! आपका अंतिम स्कोर: ${score}`);
+                
+                const leaderboard = document.getElementById('leaderboard');
+                const newScore = document.createElement('li');
+                newScore.innerHTML = `<span>${currentUser ? currentUser.name : 'अतिथि'}</span> <span>${score}</span>`;
+                leaderboard.prepend(newScore);
+                
+                currentQuestion = 0;
+                score = 0;
+                document.getElementById('user-score').textContent = score;
+                loadQuestion();
+                
+                if (currentUser && currentUser.role === 'student') {
+                    showSection('student-dashboard');
+                }
+            }
+        }
+        
+        // विजेता स्लाइडर ऑटो प्ले
+        setInterval(nextWinner, 5000);
+    </script>
+</body>
+</html>
